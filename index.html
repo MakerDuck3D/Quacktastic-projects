@@ -8,6 +8,10 @@
 font-family: "Fun";
 src: url("fonts/LuckiestGuy.ttf") format("truetype");
 }
+@font-face {
+font-family: "Handwrite";
+src: url("fonts/SD_Handwrite.ttf") format("truetype");
+}
 @keyframes slideleft {
 0% { 
 opacity: 0;
@@ -107,7 +111,8 @@ text-shadow: 0 0 30px yellow;
 margin: 10px 20px 10px 20px;
 }
 p, a {
-font-family: "Arial";
+font-family: "Handwrite";
+font-size: 21px;
 text-decoration: none;
 }
 a {
@@ -297,15 +302,16 @@ align-items: center;
 <div class="projects">
 
 <div class="important">
-<p class= "close" onclick="closeIt()">×</p>
-<p style= "text-align: center; margin: 5px 0px 5px 0px; font-size: 15px; font-weight: bold;">
-This website is still in beta and will undergo further development. If you happen to find any bug, <a href="contact.html" style="text-decoration: underline; color: yellow;">let me know</a> please. Thanks!</p>
+<p class= "close" onclick="closeIt()" style= "font-weight: bold;">×</p>
+<p style= "text-align: center; margin: 5px 0px 5px 0px; font-size: 21px; font-weight: bold;">
+Hello. If you happen to find any bug or have an idea for improvements, <a href="contact.html" style="text-decoration: underline; color: yellow;">let me know</a> please. Thanks!</p>
 </div>
 <div class="item1">
-<a onclick="alert('Not ready yet. Sorry!')"><img src="images/logo_sd.png"></a>
+<a href = "https://www.youtube.com/@Superkachny"><img src="images/logo_sd.png"></a>
 <div class="text">
 <h2>SUPERDUCKS</h2>
 <p>Small low-budget studio making primarely films about ducks.</p>
+<p>Website coming soon.</p>
 </div>
 </div>
 <div class="item2">
@@ -316,10 +322,11 @@ This website is still in beta and will undergo further development. If you happe
 </div>
 </div>
 <div class="item3">
-<a onclick="alert('Not ready yet. Sorry!')"><img src="images/md3d-profile.png"></a>
+<a onclick="alert('Not ready yet. Sorry!')"><img src="images/logo_ducklore.png"></a>
 <div class="text">
 <h2>DUCKS FROM QUACKETT</h2>
 <p>A website for all the lore about the alien ducks, about which we make movies and write stuff.</p>
+<p>Coming soon.</p>
 </div>
 </div>
 <div class="item4">

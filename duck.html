@@ -57,6 +57,7 @@ color: #ff6600;
 background-color: #000000;
 border-radius: 20px;
 cursor: pointer;
+border: none;
 }
 .content {
 flex:1;
@@ -81,10 +82,12 @@ float: right;
 margin: 10px 5px 0 10px;
 border: 3px solid black;
 border-radius: 20px;
+cursor: pointer;
 }
 .bts {
 width: 200px;
 border-radius: 10px;
+cursor: pointer;
 }
 a {
 font-family: "Arial"
@@ -115,6 +118,29 @@ flex-wrap: wrap;
 justify-content: center;
 gap: 20px;
 }
+#open {
+display: none;
+position: fixed;
+top: 40px;
+}
+#show {
+border-radius: 20px;
+border: 3px solid black;
+width: 900px;
+}
+#closeIt {
+background-color: red;
+border: 2px solid black;
+border-radius: 10px;
+position: absolute;
+text-align: center;
+font-size: 30px;
+cursor: pointer;
+width: 30px;
+height: 30px;
+right: 20px;
+top: 0px;
+}
 </style>
 </head>
 
@@ -133,7 +159,7 @@ gap: 20px;
 <a href="creators.html"><button>About creators</button></a>
 </div>
 <div class=content>
-<img class="main-img" src="images/duck.png">
+<img class="main-img" onclick="openImage()" src="images/duck.png">
 <h3>DUCK</h3>
 <strong>-Do not print, wait for V2-</strong>
 <table>
@@ -149,12 +175,12 @@ gap: 20px;
 <p>Duck was my first Arduino project (not counting a failed tank), so it's sadly flawed. But I learnt a lot while making it and that's what counts :).
 The project was inspired by a video by <a href="https://www.youtube.com/@placitech">Placitech</a> about his home assistant, which has been since taken down. Despite some controversal jokes, the video left me amazed and I decided to build my own but actually useful assistant. I had to sadly reject a lot of functions I originally wanted, to keep the price down. While designing it I tried to make it as easy to build as possible. I decided to rather use servos instead of relays and placed the parts on breadboards, thus reducing the required soldering to absolute minimum. I made the model in Blender and than printed it on my Prusa MINI+. While testing the parts for the last time, I managed to burn my mic, so I had to replace it. And than I found out that my power supply isn't strong enough and I had to add one more power line from USB charger. It works quite reliably now, but I a not completely happy with the powering solution, so if you have any ideas on how to fix that, please, let me know.</p>
 <div class="btscenes">
-<img class="bts" src="images/duck-bts-1.png" alt="Earlier modelling stage">
-<img class="bts" src="images/duck-bts-2.png" alt="Final model">
-<img class="bts" src="images/duck-bts-3.png" alt="Testing mic and servos">
-<img class="bts" src="images/duck-bts-4.png" alt="The only soldering. Thanks dad :)">
-<img class="bts" src="images/duck-bts-5.png" alt="Wiring">
-<img class="bts" src="images/duck-bts-6.png" alt="Makerfaire ČB">
+<img class="bts" onclick="openImage()" src="images/duck-bts-1.png" alt="Earlier modelling stage">
+<img class="bts" onclick="openImage()" src="images/duck-bts-2.png" alt="Final model">
+<img class="bts" onclick="openImage()" src="images/duck-bts-3.png" alt="Testing mic and servos">
+<img class="bts" onclick="openImage()" src="images/duck-bts-4.png" alt="The only soldering. Thanks dad :)">
+<img class="bts" onclick="openImage()" src="images/duck-bts-5.png" alt="Wiring">
+<img class="bts" onclick="openImage()" src="images/duck-bts-6.png" alt="Makerfaire ČB">
 </div>
 
 </div>
@@ -163,5 +189,17 @@ The project was inspired by a video by <a href="https://www.youtube.com/@placite
 <p>Website created by MakerDuck3D in 2026. Project started in 2025. If you like it, please don't eat ducks.</p>
 <a href="contact.html">Contact</a>
 </footer>
+<div id="open"><img id="show"><p onclick="closeImage()" id="closeIt">×</p></div>
+<script>
+function openImage () {
+document.getElementById("show").src = event.target.src;
+document.getElementById("open").style.display="block";
+document.getElementById("open").style.left = 
+window.innerWidth/2 - document.getElementById("open").offsetWidth/2 + "px";
+}
+function closeImage () {
+document.getElementById("open").style.display="none";
+}
+</script>
 </body>
 </html>

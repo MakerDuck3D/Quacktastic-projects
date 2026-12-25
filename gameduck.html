@@ -57,6 +57,7 @@ color: #ff6600;
 background-color: #000000;
 border-radius: 20px;
 cursor: pointer;
+border: none;
 }
 .content {
 flex:1;
@@ -81,10 +82,12 @@ float: right;
 margin: 10px 5px 0 10px;
 border: 3px solid black;
 border-radius: 20px;
+cursor: pointer;
 }
 .bts {
 width: 200px;
 border-radius: 10px;
+cursor: pointer;
 }
 a {
 font-family: "Arial"
@@ -123,6 +126,29 @@ flex-wrap: wrap;
 justify-content: center;
 gap: 20px;
 }
+#open {
+display: none;
+position: fixed;
+top: 40px;
+}
+#show {
+border-radius: 20px;
+border: 3px solid black;
+width: 900px;
+}
+#closeIt {
+background-color: red;
+border: 2px solid black;
+border-radius: 10px;
+position: absolute;
+text-align: center;
+font-size: 30px;
+cursor: pointer;
+width: 30px;
+height: 30px;
+right: 20px;
+top: 0px;
+}
 </style>
 </head>
 
@@ -141,27 +167,38 @@ gap: 20px;
 <a href="creators.html"><button>About creators</button></a>
 </div>
 <div class=content>
-<img class="main-img" src="images/gameduck.png">
+<img class="main-img" onclick="openImage()" src="images/gameduck.png">
 <h3>GAMEDUCK</h3>
-<strong>-Work in progress-</strong>
 <table>
 <tr><td>Estimated hardware price</td><td>15 USD</td></tr>
 <tr><td>Measurements (XYZ, cm)</td><td>10.3 x 15.3 x 2.6</td></tr>
 </table>
 
-<p>There are lots and lots of awesome open source gaming consoles. So we decided to develop our own, using the most basic parts, thus keeping the price down. The final version comes with joystick, passive buzzer (with a possibility to switch it off), few buttons and fancy LCD display. It should be able to run few games and tools and save the high score of 4 separate players to EEPROM.There are some limiting factors - the Arduino doesn't have much memory and the display doesn't really support any graphics. We are still at the programming stage, but when it's ready, it should include these games:</p>
+<p>There are lots and lots of awesome open source gaming consoles. 
+So we decided to develop our own, using the most basic parts, thus keeping the price down. 
+The final version comes with joystick, passive buzzer (with a possibility to switch it off), 
+few buttons and fancy LCD display. It's able to run few games and save the high score 
+of 4 separate players to EEPROM.There are some limiting factors - the Arduino doesn't have much 
+memory and the display doesn't really support any graphics. The programming is not yet over, 
+but we currently offer these games in both Czech and English*:</p>
 <details>
 <summary>Stopwatch</summary>
 <p>Stop the timer at the exact time. Two levels of difficulty.</p>
 </details>
 <details>
-<summary>Calculator</summary>
-<p>Very simple calculator, nothing more.</p>
-</details>
-<details>
 <summary>Simon</summary>
 <p>Remember the joystick pattern and repeat it.</p>
 </details>
+<details>
+<summary>Reaction</summary>
+<p>Measures reaction time.</p>
+</details>
+<details>
+<summary>Cybermazes</summary>
+<p>Go trough the maze, fight with monsters and try to survive.</p>
+<p style="font-weight: bold;">Vibe-coded game. My ideas, ChatGPT execution.</p>
+</details>
+<p style="font-weight: bold;">Planned</p>
 <details>
 <summary>Memory game</summary>
 <p>Find the matching pairs. Single or multiplayer.</p>
@@ -171,31 +208,58 @@ gap: 20px;
 <p>Run as long as you can and don't hit any blocks.</p>
 </details>
 <details>
+<summary>Ranking</summary>
+<p>Shows a leaderboard for each game, so players can compete.</p>
+</details>
+<p style="font-weight: bold;">Cancelled</p>
+<details>
 <summary>Duckventure</summary>
 <p>Find the magic earthworm and get it's treasure.</p>
-<strong>Plug-in from Superducks, provided separately.</strong>
+<p>Cancelled for too much work while having very similar vibe-coded one.</p>
+<p style="font-weight: bold;">Plug-in from Superducks, provided separately if ever made.</p>
 </details>
-
-<p>Expected improvements for the V2: OLED display, larger memory, internet connection.</p>
-
+<details>
+<summary>Calculator</summary>
+<p>Very simple calculator, nothing more.</p>
+<p>Cancelled for too much work for nothing really exciting.</p>
+</details>
+<p>* Very soon update will support English for minigames.</p>
+<p>Expected improvements for the V2 (if we ever make it): 
+OLED display, larger memory, internet connection, Arduboy's games support.</p>
+<h2>WANT TO MAKE IT?</h2>
+<p>Here are all the files you need. Instructions are included with the firmware.</p>
 <a href="downloads/gameduck-3d.zip" download><button id="download">Download 3D files</button></a>
-<a onclick="alert('Not ready yet. Sorry!')"><button id="download">Download firmware</button></a>
+<a onclick="downloads/gameduck-fw.zip" download><button id="download">Download firmware</button></a>
 <h2>Behind the scenes</h2>
 <p>This project started in the winter of 2025 with a rough idea of how it might work. Code started to be written, but due to some unexpected issues, it was decided to push the coding after a case for the components was printed. That didn't happen for the next 4 months because of a switch from Blender to FreeCAD. The build was, as always, challenging and we ran into many unexpected issues (mostly with soldering and 3D-printing), but we pushed trough and now the only thing left is the coding. Check out the gallery of the journey:</p>
 <div class="btscenes">
-<img class="bts" src="images/gameduck-bts-1.png">
-<img class="bts" src="images/gameduck-bts-2.png">
-<img class="bts" src="images/gameduck-bts-3.png">
-<img class="bts" src="images/gameduck-bts-4.png">
-<img class="bts" src="images/gameduck-bts-5.png">
+<img class="bts" onclick="openImage()" src="images/gameduck-bts-1.png">
+<img class="bts" onclick="openImage()" src="images/gameduck-bts-2.png">
+<img class="bts" onclick="openImage()" src="images/gameduck-bts-3.png">
+<img class="bts" onclick="openImage()" src="images/gameduck-bts-4.png">
+<img class="bts" onclick="openImage()" src="images/gameduck-bts-5.png">
 </div>
 <h2>Reviews</h2>
 <p>Coming soon!</p>
+<p style="font-weight: bold;"><a href="mailto:makerduck3d@seznam.cz">
+Send us</a> your make and we can show it here!</p>
 </div>
 </div>
 <footer>
 <p>Website created by MakerDuck3D in 2026. Project started in 2025. If you like it, please don't eat ducks.</p>
 <a href="contact.html">Contact</a>
 </footer>
+<div id="open"><img id="show"><p onclick="closeImage()" id="closeIt">×</p></div>
+<script>
+function openImage () {
+document.getElementById("show").src = event.target.src;
+document.getElementById("open").style.display="block";
+document.getElementById("open").style.left = 
+window.innerWidth/2 - document.getElementById("open").offsetWidth/2 + "px";
+}
+function closeImage () {
+document.getElementById("open").style.display="none";
+}
+</script>
 </body>
 </html>

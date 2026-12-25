@@ -57,6 +57,7 @@ color: #ff6600;
 background-color: #000000;
 border-radius: 20px;
 cursor: pointer;
+border: none;
 }
 .content {
 flex:1;
@@ -81,10 +82,12 @@ float: right;
 margin: 10px 5px 0 10px;
 border: 3px solid black;
 border-radius: 20px;
+cursor: pointer;
 }
 .bts {
 width: 200px;
 border-radius: 10px;
+cursor: pointer;
 }
 a {
 font-family: "Arial"
@@ -115,6 +118,29 @@ flex-wrap: wrap;
 justify-content: left;
 gap: 20px;
 }
+#open {
+display: none;
+position: fixed;
+top: 40px;
+}
+#show {
+border-radius: 20px;
+border: 3px solid black;
+width: 900px;
+}
+#closeIt {
+background-color: red;
+border: 2px solid black;
+border-radius: 10px;
+position: absolute;
+text-align: center;
+font-size: 30px;
+cursor: pointer;
+width: 30px;
+height: 30px;
+right: 20px;
+top: 0px;
+}
 </style>
 </head>
 
@@ -133,7 +159,7 @@ gap: 20px;
 <a href="creators.html"><button>About creators</button></a>
 </div>
 <div class=content>
-<img class="main-img" src="images/duckbot.png">
+<img class="main-img" onclick="openImage()" src="images/duckbot.png">
 <h3>DUCKBOT</h3>
 <strong>-PLANNED PROJECT-</strong>
 <table>
@@ -146,7 +172,7 @@ It will be a lot of work, because we'll need to figure out how to use ESP-32's c
 <h2>Behind the scenes</h2>
 <p>Still at rough sketching phase:</p>
 <div class="btscenes">
-<img class="bts" src="images/duckbot-bts-1.png">
+<img class="bts" onclick="openImage()" src="images/duckbot-bts-1.png">
 </div>
 <h2>Reviews</h2>
 <p>Coming after the release.</p>
@@ -156,5 +182,17 @@ It will be a lot of work, because we'll need to figure out how to use ESP-32's c
 <p>Website created by MakerDuck3D in 2026. Project started in 2025. If you like it, please don't eat ducks.</p>
 <a href="contact.html">Contact</a>
 </footer>
+<div id="open"><img id="show"><p onclick="closeImage()" id="closeIt">×</p></div>
+<script>
+function openImage () {
+document.getElementById("show").src = event.target.src;
+document.getElementById("open").style.display="block";
+document.getElementById("open").style.left = 
+window.innerWidth/2 - document.getElementById("open").offsetWidth/2 + "px";
+}
+function closeImage () {
+document.getElementById("open").style.display="none";
+}
+</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 ![Quacktastic Projects](images/md-logo.png "Quacktastic Projects")
 
-![Static Badge](https://img.shields.io/badge/VERSION-0.0%20beta-orange?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/VERSION-1.0-orange?style=for-the-badge)
 ![GitHub last commit](https://img.shields.io/github/last-commit/MakerDuck3D/Quacktastic-projects?style=for-the-badge)
 
 
